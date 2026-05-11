@@ -1,0 +1,3 @@
+ALTER TABLE "spaces" ALTER COLUMN "color_value" DROP DEFAULT;
+ALTER TABLE "spaces" ALTER COLUMN "color_value" TYPE BIGINT USING "color_value"::BIGINT;
+ALTER TABLE "spaces" ALTER COLUMN "color_value" SET DEFAULT 4280170094;
