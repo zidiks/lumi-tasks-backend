@@ -11,7 +11,7 @@ import { AuthProvider, User } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { UsersService } from '../users/users.service';
 import { AuthResponseDto } from './dto/auth-response.dto';
-import { DevMailService } from './dev-mail.service';
+import { MailService } from './mail.service';
 
 interface SocialIdentity {
   provider: AuthProvider;
@@ -30,13 +30,13 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
-    private readonly mail: DevMailService,
+    private readonly mail: MailService,
     private readonly users: UsersService,
   ) {}
 
   async requestEmailCode(emailInput: string): Promise<{ ok: true }> {
     const email = this.normalizeEmail(emailInput);
-    const code = randomInt(0, 1_000_000).toString().padStart(6, '0');
+    const code = randomInt(0, 100_000).toString().padStart(5, '0');
     const ttlMinutes = this.readNumber('EMAIL_CODE_TTL_MINUTES', 10);
     const expiresAt = new Date(Date.now() + ttlMinutes * 60_000);
 
@@ -47,7 +47,7 @@ export class AuthService {
         expiresAt,
       },
     });
-    this.mail.sendEmailCode(email, code);
+    await this.mail.sendEmailCode(email, code);
     return { ok: true };
   }
 

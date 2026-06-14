@@ -90,7 +90,7 @@ describe('AuthService', () => {
     prisma.authCode.findFirst.mockResolvedValue({
       id: 'code-id',
       email: 'max@lumi.app',
-      codeHash: hash(service, '123456'),
+      codeHash: hash(service, '12345'),
       attempts: 0,
       expiresAt: new Date(Date.now() - 1_000),
       consumedAt: null,
@@ -98,7 +98,7 @@ describe('AuthService', () => {
     });
 
     await expect(
-      service.verifyEmailCode('max@lumi.app', '123456'),
+      service.verifyEmailCode('max@lumi.app', '12345'),
     ).rejects.toBeInstanceOf(UnauthorizedException);
     expect(prisma.authCode.update).not.toHaveBeenCalled();
   });
@@ -108,7 +108,7 @@ describe('AuthService', () => {
     prisma.authCode.findFirst.mockResolvedValue({
       id: 'code-id',
       email: 'max@lumi.app',
-      codeHash: hash(service, '111111'),
+      codeHash: hash(service, '11111'),
       attempts: 0,
       expiresAt: new Date(Date.now() + 60_000),
       consumedAt: null,
@@ -116,7 +116,7 @@ describe('AuthService', () => {
     });
 
     await expect(
-      service.verifyEmailCode('max@lumi.app', '222222'),
+      service.verifyEmailCode('max@lumi.app', '22222'),
     ).rejects.toBeInstanceOf(UnauthorizedException);
     expect(prisma.authCode.update).toHaveBeenCalledWith({
       where: { id: 'code-id' },
@@ -155,14 +155,14 @@ describe('AuthService', () => {
     prisma.authCode.findFirst.mockResolvedValue({
       id: 'code-id',
       email: 'max@lumi.app',
-      codeHash: hash(service, '123456'),
+      codeHash: hash(service, '12345'),
       attempts: 0,
       expiresAt: new Date(Date.now() + 60_000),
       consumedAt: null,
       createdAt: new Date(),
     });
 
-    await service.verifyEmailCode('MAX@LUMI.APP', '123456');
+    await service.verifyEmailCode('MAX@LUMI.APP', '12345');
 
     expect(prisma.authIdentity.upsert).toHaveBeenCalledWith({
       where: {

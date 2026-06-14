@@ -6,8 +6,8 @@ export class VerifyEmailCodeDto {
   @IsEmail()
   email!: string;
 
-  @ApiProperty({ example: '123456' })
+  @ApiProperty({ example: '12345' })
   @IsString()
-  @Length(6, 6)
+  @Length(5, 5)
   code!: string;
 }
